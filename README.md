@@ -2,6 +2,18 @@
 
 Aplicación web en **PHP + MySQL** para la gestión de una agenda de citas, con vistas para clientes, empleados e inventario.
 
+## 🌐 Sitio en línea
+
+**Agenda de clientes:** http://agendamiento-digital.rf.gd
+
+| Página | Enlace |
+|--------|--------|
+| Cliente | http://agendamiento-digital.rf.gd/agenda_cliente.php |
+| Empleado | http://agendamiento-digital.rf.gd/agenda_empleado.php |
+| Inventario | http://agendamiento-digital.rf.gd/inventario.php |
+
+> Nota: el sitio puede tardar unas horas en estar disponible desde todas las redes mientras el DNS se propaga.
+
 ## Funcionalidades
 
 - **Agenda de cliente** (`agenda_cliente.php`): registro de clientes y solicitud de citas.
@@ -30,13 +42,8 @@ estructura_actualizada.sql → Estructura de la base de datos
 1. Copia la carpeta del proyecto dentro de `htdocs` de XAMPP.
 2. Importa el archivo `estructura_actualizada.sql` en phpMyAdmin
    (crea la base de datos `agenda_db` y las tablas `servicios`, `clientes`, `citas` e `historial`).
-3. Ajusta las credenciales en `db.php` si son distintas de las de XAMPP por defecto:
-   ```php
-   $DB_HOST = "localhost";
-   $DB_USER = "root";
-   $DB_PASS = "";
-   $DB_NAME = "agenda_db";
-   ```
+3. Copia `db.example.php` como `db.php` y ajusta las credenciales
+   (en XAMPP por defecto son las que ya trae la plantilla).
 4. Abre en el navegador:
    - Cliente: `http://localhost/Agenda/agenda_cliente.php`
    - Empleado: `http://localhost/Agenda/agenda_empleado.php`
