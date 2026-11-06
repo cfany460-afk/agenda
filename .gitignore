@@ -10,6 +10,9 @@ desktop.ini
 .env
 .env.local
 
+# Credenciales de la base de datos (usar db.example.php como plantilla)
+db.php
+
 # Respaldos
 *.bak
 *.orig
