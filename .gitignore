@@ -1,0 +1,15 @@
+# Logs
+*.log
+
+# Sistema operativo
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Entornos y configuraciones locales sensibles
+.env
+.env.local
+
+# Respaldos
+*.bak
+*.orig

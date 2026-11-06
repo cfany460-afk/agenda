@@ -1,0 +1,37 @@
+CREATE DATABASE IF NOT EXISTS agenda_db;
+USE agenda_db;
+
+CREATE TABLE IF NOT EXISTS servicios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS clientes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100),
+    telefono VARCHAR(20),
+    correo VARCHAR(100),
+    descripcion TEXT
+);
+
+CREATE TABLE IF NOT EXISTS citas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    cliente_id INT,
+    servicio_id INT,
+    fecha DATE,
+    hora TIME,
+    FOREIGN KEY (cliente_id) REFERENCES clientes(id),
+    FOREIGN KEY (servicio_id) REFERENCES servicios(id)
+);
+CREATE TABLE historial (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(255) NULL,
+    telefono VARCHAR(255) NULL,
+    correo VARCHAR(255) NULL,
+    servicio VARCHAR(255) NULL,
+    descripcion TEXT NULL,
+    fecha DATE NULL,
+    hora TIME NULL,
+    fecha_realizado DATETIME NULL,
+    fecha_eliminacion DATETIME NULL
+);
