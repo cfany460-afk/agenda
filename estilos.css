@@ -1,0 +1,231 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #fff;
+    color: #39332f;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+}
+
+.logo {
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #c69c80;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #39332f;
+    font-size: 14px;
+}
+
+.navbar a:hover {
+    color: #bd9072;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 65px 8%;
+    background: #f8f5f1;
+    gap: 40px;
+}
+
+.hero-text {
+    max-width: 480px;
+}
+
+.subtitulo {
+    color: #b58b70;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero-text p:not(.subtitulo) {
+    color: #777;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.hero-img {
+    width: 48%;
+}
+
+.hero-img img {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.boton {
+    display: inline-block;
+    background: #b58b70;
+    color: white;
+    padding: 14px 28px;
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 3px;
+    transition: .3s;
+}
+
+.boton:hover {
+    background: #967057;
+}
+
+.productos {
+    padding: 85px 8%;
+    text-align: center;
+}
+
+.productos h2,
+.nosotros h2 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.descripcion {
+    color: #888;
+    margin-bottom: 45px;
+}
+
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.producto {
+    text-align: left;
+}
+
+.producto img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 5px;
+    background: #f5f1ed;
+}
+
+.producto h3 {
+    margin-top: 16px;
+    font-size: 18px;
+}
+
+.producto p {
+    color: #888;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.producto span {
+    color: #b58b70;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.nosotros {
+    background: #f8f5f1;
+    text-align: center;
+    padding: 80px 20%;
+}
+
+.nosotros p:last-child {
+    color: #777;
+    line-height: 1.9;
+    margin-top: 20px;
+}
+
+.contacto {
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.contacto h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.contacto p {
+    color: #888;
+    margin-bottom: 25px;
+}
+
+footer {
+    background: #39332f;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-img {
+        width: 100%;
+    }
+
+    .catalogo {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nosotros {
+        padding: 60px 10%;
+    }
+}
+
+@media (max-width: 450px) {
+    .catalogo {
+        grid-template-columns: 1fr;
+    }
+}

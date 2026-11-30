@@ -1,4 +1,4 @@
-<?php include "db.php"; ?>
+<?php require_once "auth.php"; require_role(["administrador"]); require_once "db.php"; ?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -86,8 +86,10 @@
 
   <!-- MENÚ SUPERIOR FIJO -->
   <div class="menu-fijo">
+    <button onclick="location.href='inicio.php'">Panel administrador</button>
     <button onclick="location.href='agenda_empleado.php'">Agenda Empleado</button>
     <button onclick="location.href='agenda_cliente.php'">Agenda Cliente</button>
+    <button onclick="location.href='logout.php'">Cerrar sesión</button>
   </div>
 
   <div class="contenido">

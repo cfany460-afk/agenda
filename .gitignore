@@ -1,3 +1,6 @@
+# Credenciales de la base de datos (usar db.example.php como plantilla)
+db.php
+
 # Logs
 *.log
 
@@ -6,12 +9,9 @@ Thumbs.db
 .DS_Store
 desktop.ini
 
-# Entornos y configuraciones locales sensibles
+# Entornos
 .env
 .env.local
-
-# Credenciales de la base de datos (usar db.example.php como plantilla)
-db.php
 
 # Respaldos
 *.bak

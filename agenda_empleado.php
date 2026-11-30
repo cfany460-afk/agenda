@@ -1,4 +1,4 @@
-<?php include "db.php"; ?>
+<?php require_once "auth.php"; require_role(["empleado", "administrador"]); require_once "db.php"; ?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -51,8 +51,12 @@
 
 <!-- MENÚ FIJO -->
 <div class="menu-fijo">
-  <button onclick="location.href='agenda_cliente.php'">Agenda Cliente</button>
-  <button onclick="location.href='inventario.php'">Inventario</button>
+  <?php if (($_SESSION['rol'] ?? '') === 'administrador'): ?>
+    <button onclick="location.href='inicio.php'">Panel administrador</button>
+    <button onclick="location.href='agenda_cliente.php'">Agenda Cliente</button>
+    <button onclick="location.href='inventario.php'">Servicios</button>
+  <?php endif; ?>
+  <button onclick="location.href='logout.php'">Cerrar sesión</button>
 </div>
 
 <div class="contenido">

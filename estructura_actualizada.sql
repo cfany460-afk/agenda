@@ -35,3 +35,12 @@ CREATE TABLE historial (
     fecha_realizado DATETIME NULL,
     fecha_eliminacion DATETIME NULL
 );
+-- Tabla para los usuarios que ingresan al sistema.
+-- Las contraseñas se crean desde configurar_usuarios.php usando password_hash().
+CREATE TABLE IF NOT EXISTS usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    correo VARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    rol ENUM('administrador','empleado') NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

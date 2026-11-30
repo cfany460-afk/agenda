@@ -1,3 +1,12 @@
+<?php
+// La agenda de clientes es pública; si un empleado ya inició sesión,
+// se mantiene dentro de su única interfaz permitida.
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
+if (!empty($_SESSION['usuario_id']) && ($_SESSION['rol'] ?? '') === 'empleado') {
+    header('Location: agenda_empleado.php');
+    exit;
+}
+?>
 <?php include "db.php";
 /* 1️⃣ BORRAR CITAS CON MÁS DE 7 DÍAS DE ANTIGÜEDAD */
 mysqli_query($conn,
@@ -41,6 +50,13 @@ p { font-weight: bold; margin-top: 5px; text-align: center; }
 </style>
 </head>
 <body>
+
+<div style="position:fixed;top:12px;left:12px;z-index:10000;">
+  <a href="index.php" style="display:inline-block;background:#ffffff;color:#00796b;text-decoration:none;padding:9px 13px;border-radius:7px;box-shadow:0 2px 8px #0002;font-weight:bold;">← Inicio</a>
+  <?php if (($_SESSION['rol'] ?? '') === 'administrador'): ?>
+    <a href="inicio.php" style="display:inline-block;background:#ffffff;color:#00796b;text-decoration:none;padding:9px 13px;border-radius:7px;box-shadow:0 2px 8px #0002;font-weight:bold;">Panel administrador</a>
+  <?php endif; ?>
+</div>
 
 <div class="card">
 
