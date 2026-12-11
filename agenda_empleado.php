@@ -421,6 +421,10 @@ $conn->query(
 
     <?php endif; ?>
 
+    <button onclick="location.href='cambiar_password.php'">
+        Mi contraseña
+    </button>
+
     <button onclick="location.href='logout.php'">
         Cerrar sesión
     </button>
