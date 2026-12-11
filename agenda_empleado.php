@@ -704,8 +704,7 @@ $res = $conn->query($sql);
 
                         <a class="whatsapp-btn"
                            href="<?php echo limpiar($urlWhatsApp); ?>"
-                           target="_blank"
-                           rel="noopener noreferrer">
+                           target="whatsapp_web">
                             Avisar por WhatsApp
                         </a>
 
