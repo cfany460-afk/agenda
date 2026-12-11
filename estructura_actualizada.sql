@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS citas (
     servicio_id INT,
     fecha DATE,
     hora TIME,
+    estado VARCHAR(30) NOT NULL DEFAULT 'Pendiente',
     FOREIGN KEY (cliente_id) REFERENCES clientes(id),
     FOREIGN KEY (servicio_id) REFERENCES servicios(id)
 );
@@ -42,5 +43,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
     nombre VARCHAR(100) NOT NULL,
     correo VARCHAR(150) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
-    rol ENUM('administrador','empleado') NOT NULL
+    rol ENUM('administrador','empleado') NOT NULL,
+    activo TINYINT(1) NOT NULL DEFAULT 1,
+    ultimo_acceso DATETIME NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

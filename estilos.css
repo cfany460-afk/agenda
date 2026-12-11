@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -6,12 +7,26 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
     font-family: 'Segoe UI', sans-serif;
     background: #fff;
     color: #39332f;
+    padding-top: 85px;
+}
+
+/* ENCABEZADO FIJO */
+body > header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 99999;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 
 .navbar {
@@ -46,6 +61,7 @@ body {
     color: #bd9072;
 }
 
+/* INICIO */
 .hero {
     display: flex;
     align-items: center;
@@ -104,6 +120,7 @@ body {
     background: #967057;
 }
 
+/* PRODUCTOS */
 .productos {
     padding: 85px 8%;
     text-align: center;
@@ -155,6 +172,7 @@ body {
     font-size: 14px;
 }
 
+/* NOSOTROS */
 .nosotros {
     background: #f8f5f1;
     text-align: center;
@@ -167,6 +185,7 @@ body {
     margin-top: 20px;
 }
 
+/* CONTACTO */
 .contacto {
     text-align: center;
     padding: 75px 20px;
@@ -182,6 +201,7 @@ body {
     margin-bottom: 25px;
 }
 
+/* PIE DE PÁGINA */
 footer {
     background: #39332f;
     color: white;
@@ -190,10 +210,23 @@ footer {
     font-size: 12px;
 }
 
+/* ADAPTACIÓN PARA TABLET Y CELULAR */
 @media (max-width: 768px) {
+
+    body {
+        width: 100%;
+        overflow-x: hidden;
+        padding-top: 120px;
+    }
+
+    html {
+        scroll-padding-top: 130px;
+    }
+
     .navbar {
         flex-direction: column;
         gap: 20px;
+        padding: 20px 5%;
     }
 
     .navbar ul {
@@ -202,30 +235,104 @@ footer {
         justify-content: center;
     }
 
+    .navbar a {
+        font-size: 15px;
+    }
+
     .hero {
         flex-direction: column;
         text-align: center;
+        padding: 45px 6%;
+        width: 100%;
     }
 
     .hero h1 {
-        font-size: 38px;
+        font-size: 36px;
+    }
+
+    .hero-text p {
+        font-size: 16px;
     }
 
     .hero-img {
         width: 100%;
     }
 
+    .hero-img img {
+        height: 280px;
+    }
+
+    .productos {
+        padding: 55px 6%;
+    }
+
     .catalogo {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .producto img {
+        height: 190px;
+    }
+
+    .producto h3 {
+        font-size: 16px;
+    }
+
+    .producto p {
+        font-size: 14px;
     }
 
     .nosotros {
-        padding: 60px 10%;
+        padding: 55px 7%;
+    }
+
+    .contacto {
+        padding: 55px 6%;
     }
 }
 
+/* ADAPTACIÓN PARA CELULARES PEQUEÑOS */
 @media (max-width: 450px) {
+
+    body {
+        padding-top: 135px;
+    }
+
+    html {
+        scroll-padding-top: 145px;
+    }
+
+    .navbar {
+        gap: 15px;
+    }
+
+    .navbar ul {
+        gap: 10px;
+    }
+
+    .navbar a {
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
     .catalogo {
         grid-template-columns: 1fr;
+    }
+
+    .producto img {
+        height: 230px;
+    }
+
+    .productos h2,
+    .nosotros h2 {
+        font-size: 28px;
+    }
+
+    .contacto h2 {
+        font-size: 25px;
     }
 }
